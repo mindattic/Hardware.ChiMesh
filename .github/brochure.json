@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "ChiMesh",
+  "kind": "hardware",
+  "tagline": "Off-grid messaging across Chicago, for about $62 a node.",
+  "summary": "ChiMesh is a complete build guide and PowerShell tooling for solar-powered LoRa Meshtastic nodes that relay text messages across the city without the internet, the power grid or anyone's permission.",
+  "pitchTitle": "Messages that get through when everything else is down",
+  "pitch": [
+    "When the cell network, the internet or the power goes down, ordinary phones go quiet. ChiMesh nodes keep talking. Each one is a small, weatherproof, solar-powered LoRa radio running stock Meshtastic firmware, and together they pass text messages hop by hop across the city.",
+    "A node costs about $62 in parts and takes roughly 30 minutes to assemble once the parts arrive: a RAK4631 WisBlock core on a mini base board, a LiFePO4 cell, a small solar panel and charge controller, a 915 MHz antenna and an IP65 enclosure. The guide walks from assembly through flashing, configuring, deploying and verifying, with a checkpoint at the end of each stage.",
+    "It is built for Chicago winters. The power chain uses LiFePO4 cells, which charge safely below freezing where Li-ion cells are damaged, and the guide shows the December power budget honestly, including the weeks where harvest barely clears draw.",
+    "Because the firmware is stock and unmodified, ChiMesh nodes join any compatible Meshtastic mesh with no fork to maintain. A Windows console provisions every node identically over USB and runs a six-check healthcheck, so three nodes take minutes instead of three trips through a phone app."
+  ],
+  "audience": [
+    { "title": "Emergency-preparedness planners", "text": "A text network that keeps working through outages, powered by the sun." },
+    { "title": "Meshtastic and LoRa hobbyists", "text": "A compatibility-checked parts list, a winter-safe power chain and placement advice for a dense city." },
+    { "title": "Makers who want a first radio build", "text": "Step-by-step assembly with safety rules called out exactly where they matter." }
+  ],
+  "features": [
+    { "title": "A checked bill of materials", "text": "10 core parts per node, 3 shared consumables and 7 optional tools, each with price, specs and purchase links in `config/parts.json`." },
+    { "title": "A staged build guide", "text": "Assemble, flash, configure, deploy, verify and troubleshoot, with a checkpoint at the end of every stage." },
+    { "title": "Winter-safe power", "text": "LiFePO4 cells and a TP5000 charge controller set to LFP, sized against a December power budget." },
+    { "title": "Safety rules where they matter", "text": "LiFePO4 only, the charge jumper set to LFP, and never USB-C while the cell is connected, explained at the steps where you could get them wrong." },
+    { "title": "One-command provisioning", "text": "`ChiMesh.Console.bat provision <node-name>` sets region, role, channel and owner over USB and reads them back to confirm." },
+    { "title": "A six-check healthcheck", "text": "`ChiMesh.Console.bat healthcheck` verifies region, role, channel and peers on a connected node." },
+    { "title": "Stock Meshtastic firmware", "text": "Flashed from the official web flasher, unmodified, so your nodes work with any compatible Meshtastic mesh." },
+    { "title": "Placement for a real city", "text": "Guidance for high-rise windows, balconies, rooftops and ground poles, plus solar aim and antenna orientation." },
+    { "title": "Regional and role options", "text": "US 915, EU 868, AU 915 and Asian regions, router or client roles, and a choice of antennas, each with notes." }
+  ],
+  "stepsTitle": "From parts to a working mesh",
+  "steps": [
+    { "title": "Order and assemble", "text": "Buy parts for three nodes, set each charge jumper to LFP and assemble with the cell holder left empty." },
+    { "title": "Flash", "text": "Install stock Meshtastic 2.5.x from the official web flasher in Chrome or Edge." },
+    { "title": "Provision", "text": "Connect each node over USB and run the console's `provision` and `healthcheck` commands." },
+    { "title": "Deploy and prove it", "text": "Insert the cells, place the nodes so two cannot hear each other, and send a message that arrives \"via B\"." }
+  ],
+  "quickstart": {
+    "title": "Provision a node",
+    "text": "With one node connected over USB. Needs Windows PowerShell 5.1 and the Meshtastic CLI.",
+    "lang": "powershell",
+    "code": "pip install --upgrade meshtastic\ngit clone https://github.com/mindattic/Hardware.ChiMesh.git\ncd Hardware.ChiMesh\nChiMesh.Console.bat provision chimesh-001\nChiMesh.Console.bat healthcheck"
+  },
+  "galleryTitle": "The parts",
+  "screenshots": [
+    { "src": "config/images/rak4631.png", "caption": "The RAK4631 WisBlock core: an nRF52840 and an SX1262 LoRa radio.", "alt": "RAK4631 WisBlock Core module next to a WisBlock base board" },
+    { "src": "config/images/solar-panel-5v-2w.png", "caption": "A 5 V, 2 W panel keeps each node charged.", "alt": "5 V 2 W monocrystalline solar panel with red and black leads" },
+    { "src": "config/images/tp5000-lfp.jpg", "caption": "The TP5000 charge controller, set to LFP for the LiFePO4 cell.", "alt": "TP5000 solar charge controller module" },
+    { "src": "config/images/enclosure-ip65.png", "caption": "Everything fits in an IP65 junction box.", "alt": "Grey IP65 ABS junction box with four lid screws" }
+  ],
+  "stack": ["Meshtastic 2.5.x", "RAK4631", "LoRa 915 MHz", "LiFePO4 solar", "PowerShell 5.1"],
+  "ecosystem": {
+    "text": "ChiMesh is one of MindAttic's hardware builds. Like the others, it is a guide you can follow end to end, with tooling in the repo and parts priced from one catalog.",
+    "related": [
+      { "name": "Hardware.Claudia", "text": "A Claude-powered voice assistant on a Raspberry Pi" },
+      { "name": "Formicarium", "text": "A self-regulating ant habitat on an ESP32" }
+    ]
+  },
+  "status": {
+    "stage": "Proof build",
+    "headline": "Guide and tooling written; first node being built",
+    "text": "Version 1.0.0 of the guide, the parts catalog and the provisioning and healthcheck tooling exist but have not yet met hardware. The milestone is one node built exactly by the guide, provisioned on a secured channel, passing the healthcheck and running outdoors on solar for a week. The three-node multi-hop proof follows.",
+    "milestone": "ChiMesh 1.0: the first node built, provisioned and running on solar."
+  },
+  "callToAction": "Build a node",
+  "links": [
+    { "label": "Meshtastic web flasher", "url": "https://flash.meshtastic.org" },
+    { "label": "Meshtastic firmware", "url": "https://github.com/meshtastic/firmware" }
+  ]
+}
