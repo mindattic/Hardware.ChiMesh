@@ -424,12 +424,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-readme.ps1
 - Channel 0 keeps the Meshtastic default PSK; a real PSK is deferred to deployment (see [RFC 0001](rfc/0001-secured-channel-psk.md)).
 - December power is marginal: harvest barely clears draw on the worst weeks.
 
-## Roadmap
+## Scope
 
-- Assemble and deploy three nodes and capture the `via B` hop.
-- Generate and distribute a secured channel PSK.
-- More winter margin with a second cell or a 5 W panel.
-- v2: a disguised, lamp-style enclosure, once the protocol is proven.
+The complete product, every epic, feature and story built or still to come, is in [SPEC.md](SPEC.md), and the current finish line is in [RELEASE.md](RELEASE.md). The release sequence:
+
+- MS-71, first node live: a secured channel PSK, then one node built, provisioned and run outdoors on solar for seven days.
+- MS-124, multi-hop proven: three nodes capture the `via B` hop, and a winter verdict on a second cell or a 5 W panel.
+- MS-125, disguised enclosure: the v2 lamp-style enclosure, once the protocol is proven. This is the finished product.
 
 ## Documentation
 

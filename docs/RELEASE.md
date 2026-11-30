@@ -35,12 +35,10 @@ power) that prove multi-hop LoRa routing across Chicago.
 | 800 | HCM-T11 First node live | One node built, provisioned, healthchecked and proven on solar | HCM-T12 Build and provision (890), HCM-T17 Outdoor solar run (880) |
 
 ## 5. Out of scope (not before this milestone)
-- The three-node multi-hop proof (`A → via B → C`) — the next milestone; it is two more copies of this one.
-- v2 disguised lamp-style enclosure — after the protocol is proven.
-- Custom or forked firmware — CM-LAW-5, stock Meshtastic only.
-- An interactive configurator, cost calculator or generated parts table — the README is static by design.
-- Winter power upgrades (second cell, 5 W panel) — documented options; only acted on if the outdoor run shows need.
-- Repo-wide bughunt sweeps — defects found while building are filed as fix tasks.
+The complete product and its release sequence are in `docs/SPEC.md`. Permanent rejections (custom firmware, an
+interactive configurator, bughunt sweeps) are on its Never list. Deferred to the next milestones, not dropped:
+- The three-node multi-hop proof (`A → via B → C`) and the winter power verdict — MS-124.
+- v2 disguised lamp-style enclosure — MS-125, after the protocol is proven.
 
 ## 6. Current verified state
 - README sections 01–08, `config/parts.json` (20 parts, 4 axes), `config/versions.json` and part images exist and
@@ -53,3 +51,6 @@ power) that prove multi-hop LoRa routing across Chicago.
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README, BIBLE, RFC 0001 and tickets (FOR-T41); Legion vote: Approve, plurality quorum reached, 6/6 answering voters approve (3 providers without keys), no dissent.
 - Triage: 1 open → done 0, duplicate 0, wont-do 1 (HCM-T3 generic bughunt), kept 0, new tasks 10.
+- 2026-11-30 — MAT-T360 consolidation: 16 open → done 0, superseded 0, wont-do 0, kept 16 (six summaries reworded
+  from README to docs/overview.md); spec: built 6, active 10 tasks, next milestones 8 stories (MS-124, MS-125).
+  See `docs/SPEC.md`.
