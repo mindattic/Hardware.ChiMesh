@@ -25,19 +25,19 @@ _Nothing recorded yet._
 | HCM-T2 | 2026-11-22 | docs | closed | 2026-11-22 morning | — |
 | HCM-T3 | 2026-11-24 | fix | wont-do | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | portfolio reset: generic bughunt sweep; defects found during the hardware build are filed as fix tasks |
 | HCM-T4 | 2026-11-27 | feature | open | Provisioning sets a secured channel and the docs match the repo before any hardware is built | — |
-| HCM-T5 | 2026-11-27 | feature | open | provision-node.ps1 applies one shared PSK to every node per RFC 0001 | — |
-| HCM-T6 | 2026-11-27 | feature | open | Add optional -Psk to scripts/cli/provision-node.ps1 and ChiMesh.Console provision per RFC 0001 option 3 (write with meshtastic --ch-set psk, read back to confirm, never echo the key); keep default-PSK behaviour only when -Psk is omitted; PS 5.1 ASCII-safe | — |
+| HCM-T5 | 2026-11-27 | feature | open | The mesh uses a private channel whose key is provisioned onto each node | — |
+| HCM-T6 | 2026-11-27 | feature | open | provision-node takes the channel PSK from Vault (never from the command line or the repo) and applies it to the node | — |
 | HCM-T7 | 2026-11-27 | docs | open | docs/overview.md Configure the node: generate one PSK on the first node, pass it to the rest with -Psk, Option 2 channel-URL fallback; mark RFC 0001 status implemented and drop the default-PSK line from Limitations | — |
-| HCM-T8 | 2026-11-27 | feature | open | BIBLE and README cite only files that exist, and the parts table is current | — |
+| HCM-T8 | 2026-11-27 | feature | open | The build guide's parts, prices and references let a newcomer rebuild a node today | — |
 | HCM-T9 | 2026-11-27 | docs | open | docs/BIBLE.md sections 3 and 4.1 still cite tools/build-readme.ps1 and README.htm, both gone (the README is now a wiki pointer and docs/overview.md holds the guide, HCM-T21): point them at docs/overview.md, the wiki and the brochure, regenerate BIBLE.digest.md; codex doctor passes | — |
 | HCM-T10 | 2026-11-27 | docs | open | Re-check every part in config/parts.json (price, link, stock) and copy the result by hand into the docs/overview.md parts tables (CM-LAW-7); note the check date | — |
 | HCM-T11 | 2026-11-27 | feature | open | One node built exactly by the guide, provisioned, healthchecked and holding up outdoors on solar | — |
-| HCM-T12 | 2026-11-27 | feature | open | Parts ordered, one node assembled, flashed, provisioned and passing the healthcheck | — |
+| HCM-T12 | 2026-11-27 | feature | open | One node is assembled, flashed, provisioned and passes its healthcheck, and the guide reflects what was learned | — |
 | HCM-T13 | 2026-11-27 | chore | open | Owner hands-on: order one node worth of core parts plus consumables and tools from config/parts.json (SMA not RP-SMA, LFP cell, TP5000) | — |
 | HCM-T14 | 2026-11-27 | chore | open | Owner hands-on: TP5000 jumper to LFP first (CM-LAW-3), assemble per README Assemble, flash stock Meshtastic over USB with the cell unplugged (CM-LAW-2); note any guide step that was wrong or unclear | — |
 | HCM-T15 | 2026-11-27 | chore | open | Run ChiMesh.Console provision chimesh-001 with -Psk and healthcheck; all six checks pass (a public Meshtastic node or phone app may serve as the NodeDB peer); paste the output into docs/overview.md Verify the mesh; file fix tasks for script defects | — |
 | HCM-T16 | 2026-11-27 | docs | open | Correct the docs/overview.md Assemble/Flash/Configure steps from the first-build notes, and move BIBLE section 6 tooling and node rows to verified with the date | — |
-| HCM-T17 | 2026-11-27 | feature | open | The node runs outdoors on its panel and LFP cell for seven days and the power budget is confirmed | — |
+| HCM-T17 | 2026-11-27 | feature | open | The node runs seven days outdoors on solar and its power budget is recorded | — |
 | HCM-T18 | 2026-11-27 | chore | open | Owner hands-on: install the LFP cell, mount the node outdoors, log battery voltage daily (meshtastic --info or app telemetry) for seven days | — |
 | HCM-T19 | 2026-11-27 | docs | open | Write the measured harvest vs draw from the seven-day run into docs/overview.md Power budget and Limitations, and decide whether a second cell or 5 W panel is needed | — |
 | HCM-T20 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 17d390f |

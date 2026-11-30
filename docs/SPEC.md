@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** a hardware product (`docs/ECOSYSTEM.md` §2.2); its channel key is a credential and lives in Vault.
+
 ChiMesh is a buildable guide, parts catalog and PowerShell tooling for solar-powered RAK4631 Meshtastic nodes on
 stock firmware and LiFePO4 power (~$62 per node). The finished product is a guide proven on real hardware: three
 nodes built by it route a message A via B to C across Chicago with A and C out of direct range, the power chain holds
@@ -62,18 +64,18 @@ story is approved and prioritised in build order; the planner splits a story int
   Evidence: `scripts/cli/ChiMesh.Console.ps1`, `pull-latest-finisher.ps1`.
 
 ### E2. Node tooling ready — HCM-T4 — MS-71
-#### F2.1 Secured channel PSK — HCM-T5 — MS-71
+#### F2.1 Secured mesh channel — HCM-T5 — MS-71
 - **HCM-T6 provision-node -Psk parameter** — As the owner, I want one shared PSK on every node, so that the mesh is
   private. Acceptance: the key is written, read back and never echoed.
 - **HCM-T7 Document the secured channel** — RFC 0001 marked implemented; the default-PSK limitation is gone.
-#### F2.2 Docs match the repo — HCM-T8 — MS-71
+#### F2.2 Guide rebuilds a node — HCM-T8 — MS-71
 - **HCM-T9 Drop stale README.htm references**; **HCM-T10 Refresh parts prices and links**.
 
 ### E3. First node live — HCM-T11 — MS-71
-#### F3.1 Build and provision — HCM-T12 — MS-71
+#### F3.1 Node built and provisioned — HCM-T12 — MS-71
 - **HCM-T13 Order parts for one node**; **HCM-T14 Assemble and flash node** (owner hands-on);
   **HCM-T15 Provision and healthcheck** (all six checks pass); **HCM-T16 Fold build notes into guide**.
-#### F3.2 Outdoor solar run — HCM-T17 — MS-71
+#### F3.2 Solar power proven outdoors — HCM-T17 — MS-71
 - **HCM-T18 Seven-day outdoor run** (owner hands-on); **HCM-T19 Record observed power budget**.
 
 ### E4. Multi-hop proven — HCM-T31 — MS-124
@@ -109,7 +111,7 @@ story is approved and prioritised in build order; the planner splits a story int
 - Single home per fact: `config/parts.json` is canon; tables are copied by hand (CM-LAW-7).
 
 ## 6. Interfaces and dependencies
-- Stock Meshtastic 2.5.x firmware and the `meshtastic` Python CLI.
+- **Platform by concern** (`docs/ECOSYSTEM.md` §2.1): credentials, MindAttic.Vault (the channel PSK, HCM-T6); the plan, MindAttic.Tickets; documentation hub, MindAttic.Docs. and the `meshtastic` Python CLI.
 - RAK Wireless RAK4631/RAK19003 hardware; vendors in `config/parts.json`.
 - MindAttic docs wiki and brochure (HOUSE-LAW-14) publish `docs/`.
 
@@ -122,3 +124,4 @@ story is approved and prioritised in build order; the planner splits a story int
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, overview, RFC 0001, code and ticket history; release sequence MS-71, MS-124, MS-125 | MAT-T375 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 4 renamed, 0 buckets dissolved (HCM-T8 "Docs match the repo" reworded as the capability "Guide rebuilds a node"), 12 requires added (milestone chain MS-71 -> MS-124 -> MS-125), 1 platform re-point (HCM-T6 PSK from Vault) | MAT-T475 |
