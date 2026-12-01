@@ -124,4 +124,4 @@ story is approved and prioritised in build order; the planner splits a story int
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, overview, RFC 0001, code and ticket history; release sequence MS-71, MS-124, MS-125 | MAT-T375 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 4 renamed, 0 buckets dissolved (HCM-T8 "Docs match the repo" reworded as the capability "Guide rebuilds a node"), 12 requires added (milestone chain MS-71 -> MS-124 -> MS-125), 1 platform re-point (HCM-T6 PSK from Vault) | MAT-T475 |
+| 2026-11-30 | MAT-T462 single-source pass: 4 renamed, 0 buckets dissolved (HCM-T8 "Docs match the repo" reworded as the capability "Guide rebuilds a node"), 12 requires added (milestone chain MS-71 -> MS-124 -> MS-125), 1 platform re-point (HCM-T6 PSK from Vault) | MAT-T475 |
