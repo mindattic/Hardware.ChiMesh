@@ -22,7 +22,8 @@ power) that prove multi-hop LoRa routing across Chicago.
   repeat of a proven recipe, so this is where the guide becomes trustworthy.
 
 ## 3. Done when (acceptance checks)
-1. exists — `scripts/cli/provision-node.ps1` accepts `-Psk` and the README documents the secured channel (RFC 0001).
+1. exists — `scripts/cli/provision-node.ps1` sets the channel key from the MindAttic Vault (never from the command
+   line) and `docs/overview.md` documents the secured channel (RFC 0001).
 2. signoff — one node assembled per the README, provisioned with `ChiMesh.Console provision`, and
    `healthcheck` passes all six checks; output recorded in the README's Verify section.
 3. signoff — the node runs outdoors on its panel and LFP cell for seven days without a brown-out; the observed
@@ -46,7 +47,8 @@ interactive configurator, bughunt sweeps) are on its Never list. Deferred to the
 - `provision-node.ps1` / `healthcheck-mesh.ps1` / `ChiMesh.Console` hardened across CM-T11..T29 (region codes,
   exit codes, PS 5.1 parsing, read-back confirmation, pull-latest fast-forward) — never run against hardware.
 - Docs site on GitHub Pages (f93c254, CM-T31).
-- No node has been ordered or built; channel 0 still uses the default PSK.
+- No node has been ordered or built; setting the channel key from the Vault (`1f70b49`, HCM-T6) has never run on
+  hardware.
 
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README, BIBLE, RFC 0001 and tickets (FOR-T41); Legion vote: Approve, plurality quorum reached, 6/6 answering voters approve (3 providers without keys), no dissent.

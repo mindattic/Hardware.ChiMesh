@@ -248,6 +248,24 @@ meshtastic --ch-set name "ChiMeshTest" --ch-index 0
 meshtastic --set-owner chimesh-001
 ```
 
+### Fallback: copy the channel from the first node
+
+Use this only when the script cannot put the key on a later node, for example on a PC without the Vault token. The channel URL (and its QR code) carries the node's channel settings, including the key, plus the LoRa settings ([Meshtastic `ChannelSet` definition](https://raw.githubusercontent.com/meshtastic/protobufs/master/meshtastic/apponly.proto)). **Treat it like a password:** never paste it into a chat, email, ticket or document, don't screenshot it, and clear your clipboard and clipboard history if you copy it. These steps follow the [Meshtastic Android app guide](https://meshtastic.org/docs/software/android/user/messages-and-channels/) and have not been tried on a ChiMesh node.
+
+1. Provision the first node (A) with the script.
+2. With the app connected to A, open **Channels**, tap **Share Channels** and pick **Replace**.
+3. With the app connected to the new node, use the import button on **Channels**: **Scan Shared Channels QR Code**, or **Input Shared Channels URL**. Tap **Replace channels**. This overwrites the new node's channels and applies A's LoRa settings.
+4. Set the new node's role and owner name, which the URL does not carry:
+
+   ```bash
+   meshtastic --set device.role ROUTER_CLIENT
+   meshtastic --set-owner chimesh-002
+   ```
+
+5. Nothing here compares the new node's key with the Vault, so send a message between the two nodes to check that they match.
+
+Don't import with `meshtastic --seturl <url>`: that puts the key on a command line.
+
 Notes for non-default choices:
 
 - `ROUTER` relays every packet it hears but never originates user messages. Reserve it for true backbone nodes, usually one per metro area. `ROUTER_CLIENT` is better for most nodes because it relays and lets you chat.

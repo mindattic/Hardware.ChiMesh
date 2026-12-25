@@ -116,7 +116,7 @@ Status legend: ✅ done (verified) · 🟡 partial · ⬜ planned · living.
 
 ## 7. Active frontier {#CM-§7}
 - **Physical proof run** — assemble + deploy three nodes and capture the `via B` hop. → [USER_STORIES](USER_STORIES.md) Epic C.
-- **PSK / secured channel** — `provision-node.ps1` currently leaves channel 0 PSK at the Meshtastic default; generating + distributing a real PSK is deferred to the deployment phase. → [RFC 0001](rfc/0001-secured-channel-psk.md).
+- **PSK / secured channel** — `provision-node.ps1` sets channel 0's PSK from the Vault token `MindAttic:Vault:Tokens:chimeshPsk` and reads it back (`1f70b49`); it has not yet run on a real node, and `healthcheck-mesh.ps1` does not check the key. → [RFC 0001](rfc/0001-secured-channel-psk.md).
 - **Winter power margin** — December harvest (~150–200 mAh/day) barely clears draw (~250 mAh/day); §6.3 documents adding a second cell or a 5 W panel. → backlog.
 - **v2 lamp disguise** — out of scope for v0; tracked as a far-future epic.
 

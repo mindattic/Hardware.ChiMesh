@@ -65,8 +65,9 @@ story is approved and prioritised in build order; the planner splits a story int
 
 ### E2. Node tooling ready — HCM-T4 — MS-71
 #### F2.1 Secured mesh channel — HCM-T5 — MS-71
-- **HCM-T6 provision-node -Psk parameter** — As the owner, I want one shared PSK on every node, so that the mesh is
-  private. Acceptance: the key is written, read back and never echoed.
+- **HCM-T6 provision-node channel key from the Vault** — built — As the owner, I want one shared PSK on every node, so
+  that the mesh is private. Acceptance: the key comes from the Vault, is written, read back and never echoed.
+  Evidence: `scripts/cli/provision-node.ps1`, `channel_psk.py` (`1f70b49`); not yet run on hardware.
 - **HCM-T7 Document the secured channel** — RFC 0001 marked implemented; the default-PSK limitation is gone.
 #### F2.2 Guide rebuilds a node — HCM-T8 — MS-71
 - **HCM-T9 Drop stale README.htm references**; **HCM-T10 Refresh parts prices and links**.
@@ -125,3 +126,4 @@ story is approved and prioritised in build order; the planner splits a story int
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, overview, RFC 0001, code and ticket history; release sequence MS-71, MS-124, MS-125 | MAT-T375 |
 | 2026-11-30 | MAT-T462 single-source pass: 4 renamed, 0 buckets dissolved (HCM-T8 "Docs match the repo" reworded as the capability "Guide rebuilds a node"), 12 requires added (milestone chain MS-71 -> MS-124 -> MS-125), 1 platform re-point (HCM-T6 PSK from Vault) | MAT-T475 |
+| 2026-12-25 | Secured channel built with the key taken from the Vault instead of a `-Psk` parameter; RFC 0001 marked implemented (its healthcheck key check is not built) | HCM-T6, HCM-T7 |
