@@ -30,6 +30,8 @@
 
   "pricesAsOf": "2026-05-22",
   "pricesNote": "Per-node estimates in USD. Tools and consumables are shared / one-time and excluded from the per-node total. Verify via the Google Shopping link on each card before ordering.",
+  "linksCheckedOn": "2026-12-25",
+  "checkNote": "pricesAsOf is the date of every price that has no priceAsOf of its own. On 2026-12-25 a price was changed only where a seller in the part's tiers showed the same part in stock; each part's checkResult says what was seen. No Amazon link (one search page answered HTTP 503) and no searchFor link was checked. Prices exclude shipping and tax.",
 
   "categories": {
     "core": "Required for every node — one of each per node.",
@@ -42,7 +44,9 @@
       "id": "rak4631",
       "category": "core",
       "name": "RAK4631 WisBlock Core (nRF52840 + SX1262 LoRa)",
-      "price": 25,
+      "price": 17.97,
+      "priceAsOf": "2026-12-25",
+      "checkResult": "Rokland search: US915 core module $17.97, 140 in stock. Official RAK store: HTTP 429, not checked. Mouser: no answer, not checked.",
       "imageFile": "images/rak4631.png",
       "note": "The brain. Nordic nRF52840 MCU with Semtech SX1262 LoRa radio on one module. Listens at ~8–12 mA combined (SX1262 RX ~4.6 mA + nRF52840 active ~3–6 mA), vs ~17 mA for Heltec V3 — that delta is what makes solar viable in Chicago winter. See §6.3 for the full budget. Make sure you get the 915 MHz US variant, not the 868 MHz EU variant.",
       "specs": [
@@ -67,7 +71,9 @@
       "id": "rak19003",
       "category": "core",
       "name": "RAK19003 WisBlock Mini Base Board",
-      "price": 10,
+      "price": 13.97,
+      "priceAsOf": "2026-12-25",
+      "checkResult": "Rokland search: RAK19003 ver B $13.97, 51 in stock. Official RAK store: HTTP 429, not checked. Mouser not checked.",
       "imageFile": "images/rak19003.png",
       "note": "Carrier board for the RAK4631. Adds USB-C (for flashing only — do NOT use to charge LFP), JST-PHR-2 battery connector, and IPEX antenna pass-through. The Mini variant is the smallest base and fits inside a 100x68x50mm enclosure with room for the cell and panel cable.",
       "specs": [
@@ -89,6 +95,7 @@
       "category": "core",
       "name": "LiFePO4 18650 Cell (IFR18650, ~1500 mAh)",
       "price": 5,
+      "checkResult": "Not re-checked: Battery Hookup answered HTTP 429, AliExpress redirected to a login page, Amazon not checked.",
       "imageFile": "images/lfp-18650.png",
       "note": "MUST be LiFePO4 (LFP / IFR18650), NOT Li-ion. Chicago winters charge below 0°C; Li-ion plates lithium permanently in those conditions and kills the cell in one winter. LFP charges safely to ~-10°C and lasts 2000-5000 cycles vs 500-1000 for Li-ion. Half the mAh in the same form factor is the price of admission.",
       "specs": [
@@ -111,6 +118,8 @@
       "category": "core",
       "name": "Single 18650 Battery Holder with Leads",
       "price": 1,
+      "checkResult": "Price not re-checked. WRONG LINK: adafruit.com/product/4288 is a 5000 mAh Li-ion USB power bank, not a holder. Do not buy it (CM-LAW-1).",
+      "suggestion": "Replace the Adafruit link with https://www.sparkfun.com/battery-holder-1x18650-wire-leads.html (PRT-12899, $1.25, in stock on 2026-12-25). Not swapped.",
       "imageFile": "images/18650-holder.png",
       "note": "Plain plastic single-cell holder with pre-soldered red/black wires. Get the 'with leads' variant, not the PCB-mount type — you need wires you can crimp into the JST-PHR-2 connector on the RAK19003.",
       "specs": [
@@ -129,6 +138,7 @@
       "category": "core",
       "name": "TP5000 Solar Charge Controller (LFP-configurable)",
       "price": 2,
+      "checkResult": "Not re-checked: the only sellers listed are Amazon and AliExpress, and neither could be checked.",
       "imageFile": "images/tp5000-lfp.jpg",
       "note": "CRITICAL: this board has a jumper that selects between Li-ion (4.2 V termination) and LFP (3.6 V termination). Set it for LFP before connecting. Stock charge controllers in cheap solar lamps are tuned for Li-ion and will damage an LFP cell — that is why we bypass anything that came with the panel and use this module instead. Solar panel goes to this module's IN+/IN-; LFP cell connects to its BAT+/BAT-; the BAT output then feeds the RAK19003 JST-PHR-2 directly.",
       "specs": [
@@ -149,6 +159,8 @@
       "category": "core",
       "name": "5V / 2W Monocrystalline Solar Panel (~110 x 80 mm)",
       "price": 5,
+      "checkResult": "Price not re-checked. adafruit.com/category/57 is the proximity-sensor category, not solar. The Voltaic 2 W panel is $29.00, out of stock, and is 6 V (7.7 V open circuit).",
+      "suggestion": "Point the Adafruit link at https://www.adafruit.com/category/67 (solar). Its Voltaic P126 6 V 2 W panel was $20.95, in stock, on 2026-12-25; the listing gives no size, and its open-circuit voltage must be checked against the TP5000's 4.5-8 V input. Not swapped.",
       "imageFile": "images/solar-panel-5v-2w.png",
       "note": "Sized for the Chicago winter floor: ~150-200 mAh/day harvest in December assuming 1.5 peak sun hours and a slightly dirty panel face. Summer harvests 3-5x more, plenty of margin. Open-circuit voltage ~6.5 V, MPP ~5 V; pairs cleanly with the TP5000 input range. Output wires usually bare — terminate into the TP5000 IN+/IN- screw terminal or solder.",
       "specs": [
@@ -170,6 +182,7 @@
       "category": "core",
       "name": "915 MHz SMA Antenna (~5 dBi rubber duck)",
       "price": 5,
+      "checkResult": "Not re-checked: official RAK store answered HTTP 429; Mouser and Amazon not checked.",
       "imageFile": "images/antenna-915-sma.png",
       "note": "Must be SMA (not RP-SMA). Match the frequency to your region — 915 MHz for US/AU, 868 MHz for EU, 920–925 MHz for AS923. A 5 dBi whip gives the best size-vs-range tradeoff for proof-of-mesh; upgrade to a fiberglass colinear (8+ dBi) later if you put a node on a rooftop. Antenna stays vertical for matching polarization with the rest of the Meshtastic network.",
       "specs": [
@@ -190,7 +203,9 @@
       "id": "pigtail-ipex-sma",
       "category": "core",
       "name": "IPEX (u.FL) to SMA Pigtail, ~10 cm",
-      "price": 3,
+      "price": 3.95,
+      "priceAsOf": "2026-12-25",
+      "checkResult": "Adafruit 851 (uFL to panel-mount SMA): $3.95, in stock. Rokland product page: HTTP 429, not checked.",
       "imageFile": "images/pigtail-ipex-sma.png",
       "note": "The RAK4631 has an IPEX (u.FL) antenna footprint; this cable adapts it to a standard SMA bulkhead through the enclosure wall. Get the female-SMA-bulkhead version (panel-mount nut) so it threads through the hole you drill in the case. RG178 coax is standard; 100-150 mm is the right length for a 100 mm box. WARNING: SMA and RP-SMA look identical but are NOT interchangeable. Buy SMA (used for LoRa); RP-SMA is for WiFi/Helium. RAK's own 'u-fl-to-rp-sma-cable' is RP-SMA — do not use it here. Adafruit #851 is SMA (correct); Adafruit #852 is RP-SMA (wrong).",
       "specs": [
@@ -211,6 +226,7 @@
       "category": "core",
       "name": "IP65 ABS Weatherproof Junction Box (~100 x 68 x 50 mm)",
       "price": 5,
+      "checkResult": "Not re-checked: McMaster's category page shows no prices, Hammond answered HTTP 403, Amazon not checked.",
       "imageFile": "images/enclosure-ip65.png",
       "note": "Cheap clear or grey ABS box from any hardware site. IP65 is enough for a vertical wall mount; if you flat-mount it skyward, look for IP66+. Internal volume fits the RAK19003 + Mini base + 18650 holder + TP5000 + slack cable. Drill one hole on top/side for the antenna SMA bulkhead and one on the bottom for the panel cable gland.",
       "specs": [
@@ -231,6 +247,7 @@
       "category": "core",
       "name": "M12 IP68 Cable Gland (for solar panel pass-through)",
       "price": 1,
+      "checkResult": "Not re-checked: McMaster's category page shows no prices, Amazon not checked.",
       "imageFile": "images/cable-gland-m12.png",
       "note": "Threaded gland that seals around the solar panel's output cable as it enters the enclosure. M12 fits a small drilled hole; M16 if you have a thicker cable. Skip if you'd rather use silicone sealant in a smaller hole, but the gland is reusable when you swap parts.",
       "specs": [
@@ -250,6 +267,7 @@
       "category": "consumable",
       "name": "JST-PHR-2 connectors + 22 AWG silicone wire + M3 screws",
       "price": 8,
+      "checkResult": "Price not re-checked. DEAD LINK: the DigiKey category page answered HTTP 404. No replacement found that was in stock.",
       "inTotal": false,
       "note": "Shared across all 3 nodes — order one kit. JST-PHR-2 male housings + crimp terminals connect the battery holder leads to the RAK19003. 22 AWG silicone-jacket wire handles all low-voltage hops cleanly. M3x6 / M3x8 screws + double-sided VHB foam tape mount the panel and board to the enclosure interior.",
       "specs": [
@@ -269,6 +287,7 @@
       "category": "consumable",
       "name": "Heat-shrink tubing assortment (2-8 mm)",
       "price": 8,
+      "checkResult": "Not re-checked: Amazon is the only seller listed.",
       "inTotal": false,
       "note": "Shared across all 3 nodes. Use 2-4 mm for individual solder joints (panel leads, cell leads), 6-8 mm for the JST pigtail bundle. Black is fine; coloured packs help differentiate red/black joints visually.",
       "specs": [
@@ -286,6 +305,7 @@
       "category": "consumable",
       "name": "60/40 rosin-core solder, 0.8 mm",
       "price": 8,
+      "checkResult": "Price not re-checked. WRONG LINK: adafruit.com/product/145 is 0.3 mm solder ($14.95, out of stock). No in-stock 0.8 mm replacement confirmed.",
       "inTotal": false,
       "note": "Shared across all 3 nodes (and probably your next 30 projects). 0.8 mm is the right diameter for the small pads on the TP5000 and RAK19003. Skip lead-free unless you specifically want to — 60/40 leaded flows easier and is forgiving for hand-soldering.",
       "specs": [
@@ -304,7 +324,10 @@
       "id": "tool-soldering-iron",
       "category": "tools",
       "name": "Temperature-controlled soldering iron",
-      "price": 50,
+      "price": 25.99,
+      "priceAsOf": "2026-12-25",
+      "checkResult": "Pine64 Pinecil V2: $25.99 community price ($35.99 retail), in stock. adafruit.com/product/1204 (Hakko, $129.95) says 'No longer stocked'.",
+      "suggestion": "Drop the Adafruit 1204 link; the official Pine64 link covers this part. Not removed.",
       "inTotal": false,
       "note": "Any temperature-controlled iron is fine. A Pinecil V2 or a Hakko FX-888D handles every joint in this build. The cheap fixed-temperature 'pencil' irons work too but tend to burn pads on the small SMD pads of the TP5000 / RAK19003 — go controlled if you can.",
       "specs": [
@@ -324,6 +347,7 @@
       "category": "tools",
       "name": "Digital multimeter",
       "price": 25,
+      "checkResult": "Price not re-checked: the Adafruit 2034 meter is $17.50 but out of stock; Amazon not checked.",
       "inTotal": false,
       "note": "Used during troubleshooting to verify cell voltage (3.2-3.65 V on a healthy LFP), panel open-circuit voltage (~6.5 V Voc), and TP5000 output. Any cheap DMM works — even a $15 Harbor Freight model is enough for DC volts in this range. Auto-ranging is convenient but not required.",
       "specs": [
@@ -342,6 +366,7 @@
       "category": "tools",
       "name": "Wire strippers + flush cutters",
       "price": 15,
+      "checkResult": "Price not re-checked: Adafruit 527 ($17.50, in stock) is the strippers only, with no flush cutters; Amazon not checked.",
       "inTotal": false,
       "note": "Strippers sized for 20-24 AWG handle the 22 AWG silicone wire cleanly. Flush cutters (also called diagonal cutters or 'snips') trim component leads and zip-tie ends without nicking adjacent wire. Often sold as a combo pair.",
       "specs": [
@@ -359,6 +384,8 @@
       "category": "tools",
       "name": "JST crimp tool (for PHR-2 terminals)",
       "price": 20,
+      "checkResult": "Price not re-checked. WRONG LINK: adafruit.com/product/3853 is a glass lens, not a crimp tool.",
+      "suggestion": "Maybe https://www.adafruit.com/product/5682 (PA-24 pliers, AWG 32-18, $29.95, in stock on 2026-12-25). Its page describes 2.5 mm pitch contacts, so confirm it fits 2.0 mm PH terminals first. Not swapped.",
       "inTotal": false,
       "note": "Optional but recommended. A proper crimp on a JST-PHR-2 terminal is far more reliable than a pliers-squashed one and is what you want for an outdoor unattended node. Generic 'IWS-3220M' or 'Engineer PA-09' work fine. Alternative: buy pre-crimped JST pigtails on Amazon and skip this tool entirely.",
       "specs": [
@@ -376,6 +403,7 @@
       "category": "tools",
       "name": "Heat gun (mini) or lighter",
       "price": 15,
+      "checkResult": "Not re-checked: Amazon is the only seller listed.",
       "inTotal": false,
       "note": "Shrinks heat-shrink tubing over solder joints. A mini USB-C heat gun is overkill and great; a $2 lighter also works for one-off joints. Hair dryer is too cool to shrink most polyolefin tubing.",
       "specs": [
@@ -391,6 +419,7 @@
       "category": "tools",
       "name": "Drill + bits (6 mm + 12 mm step or twist)",
       "price": 30,
+      "checkResult": "Not re-checked: Amazon is the only seller listed.",
       "inTotal": false,
       "note": "For drilling the enclosure: 6 mm hole for the SMA bulkhead nut, 12 mm hole for the M12 cable gland. A cordless drill + a metric bit set covers both; a step bit ('unibit') makes cleaner holes in plastic. If you have neither, a soldering iron melted carefully through ABS works in a pinch (do it outdoors — fumes).",
       "specs": [
@@ -407,6 +436,7 @@
       "category": "tools",
       "name": "Phillips #1 screwdriver",
       "price": 5,
+      "checkResult": "Not re-checked: Amazon is the only seller listed.",
       "inTotal": false,
       "note": "Most IP65 enclosure lids use 4x M3 or 4x #4 Phillips screws. Any small Phillips driver works.",
       "specs": [

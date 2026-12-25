@@ -1,6 +1,6 @@
 # ChiMesh
 
-Off-grid Chicago: three solar-powered LoRa Meshtastic nodes, about $62 each, that prove multi-hop messaging across the city without the internet, the power grid or anyone's permission.
+Off-grid Chicago: three solar-powered LoRa Meshtastic nodes, about $60 each, that prove multi-hop messaging across the city without the internet, the power grid or anyone's permission.
 
 ![Meshtastic 2.5.x](https://img.shields.io/badge/Meshtastic-2.5.x-67EA94) ![Board RAK4631](https://img.shields.io/badge/board-RAK4631-0A7BBB) ![LoRa 915 MHz](https://img.shields.io/badge/LoRa-915%20MHz-orange) ![PowerShell 5.1](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Status proof build](https://img.shields.io/badge/status-proof%20build-yellow)
 
@@ -11,7 +11,7 @@ Version 1.0.0. Try it: order the parts below, then follow the build guide from A
 ## Why
 
 - Send text messages across Chicago when the cell network, the internet or the power is down.
-- Build a weatherproof, solar-powered node for about $62 in parts, roughly 30 minutes of assembly once the parts arrive.
+- Build a weatherproof, solar-powered node for about $60 in parts, roughly 30 minutes of assembly once the parts arrive.
 - Run stock Meshtastic firmware, so your nodes join any compatible Meshtastic mesh with no fork to maintain.
 - Survive a Chicago winter: the power chain uses LiFePO4 cells that charge safely below freezing, and the guide shows the December power budget.
 - Provision three nodes identically from one PowerShell console instead of tapping through an app three times.
@@ -28,53 +28,55 @@ Version 1.0.0. Try it: order the parts below, then follow the build guide from A
 
 ## Parts list
 
-Prices are per-node estimates in USD as of 2026-05-22. These tables are static and maintained by hand from [config/parts.json](../config/parts.json), the canonical parts and price data; there is no interactive configurator. Check current prices before you order. Buy links go to the official store where the catalog has one, otherwise to a search.
+Prices are per-node estimates in USD, before shipping and tax. These tables are static and maintained by hand from [config/parts.json](../config/parts.json), the canonical parts and price data; there is no interactive configurator. Check current prices before you order. Buy links go to the official store where the catalog has one, otherwise to a search.
+
+**Price check, 2026-12-25:** the **Price from** column says where and when each price was seen. A row that says *not re-checked* still shows the 2026-05-22 estimate: its seller refused the request, showed no price, had no stock, or was not checked. None of the Amazon links was checked, and the official RAK store could not be read, so the price in a row can come from a different seller than its Buy link. `checkResult` in the catalog says what was found for each part.
 
 ### Core parts per node
 
 One of each per node.
 
-| Part | Qty | Unit price | Buy |
-| --- | --- | --- | --- |
-| RAK4631 WisBlock Core (nRF52840 + SX1262 LoRa) | 1 | $25 | [store.rakwireless.com](https://store.rakwireless.com/products/rak4631-lpwan-node) |
-| RAK19003 WisBlock Mini Base Board | 1 | $10 | [store.rakwireless.com](https://store.rakwireless.com/products/wisblock-base-board-rak19003) |
-| LiFePO4 18650 Cell (IFR18650, ~1500 mAh) | 1 | $5 | [amazon.com](https://www.amazon.com/s?k=LiFePO4+18650+IFR+1500mAh) |
-| Single 18650 Battery Holder with Leads | 1 | $1 | [amazon.com](https://www.amazon.com/s?k=18650+battery+holder+single+wire+leads) |
-| TP5000 Solar Charge Controller (LFP-configurable) | 1 | $2 | [amazon.com](https://www.amazon.com/s?k=TP5000+LiFePO4+charging+module) |
-| 5V / 2W Monocrystalline Solar Panel (~110 x 80 mm) | 1 | $5 | [amazon.com](https://www.amazon.com/s?k=5V+2W+mini+solar+panel+monocrystalline) |
-| 915 MHz SMA Antenna (~5 dBi rubber duck) | 1 | $5 | [store.rakwireless.com](https://store.rakwireless.com/collections/antennas) |
-| IPEX (u.FL) to SMA Pigtail, ~10 cm | 1 | $3 | [amazon.com](https://www.amazon.com/s?k=IPEX+ufl+to+SMA+bulkhead+pigtail+RG178) |
-| IP65 ABS Weatherproof Junction Box (~100 x 68 x 50 mm) | 1 | $5 | [amazon.com](https://www.amazon.com/s?k=IP65+ABS+junction+box+100x68x50) |
-| M12 IP68 Cable Gland (for solar panel pass-through) | 1 | $1 | [amazon.com](https://www.amazon.com/s?k=M12+nylon+cable+gland+IP68) |
-| **Total per node** | | **$62** | |
+| Part | Qty | Unit price | Price from | Buy |
+| --- | --- | --- | --- | --- |
+| RAK4631 WisBlock Core (nRF52840 + SX1262 LoRa) | 1 | $17.97 | [Rokland](https://store.rokland.com/search?q=RAK4631+core+module+US915), 2026-12-25, in stock | [store.rakwireless.com](https://store.rakwireless.com/products/rak4631-lpwan-node) |
+| RAK19003 WisBlock Mini Base Board | 1 | $13.97 | [Rokland](https://store.rokland.com/search?q=RAK19003), 2026-12-25, in stock | [store.rakwireless.com](https://store.rakwireless.com/products/wisblock-base-board-rak19003) |
+| LiFePO4 18650 Cell (IFR18650, ~1500 mAh) | 1 | $5 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=LiFePO4+18650+IFR+1500mAh) |
+| Single 18650 Battery Holder with Leads | 1 | $1 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=18650+battery+holder+single+wire+leads) |
+| TP5000 Solar Charge Controller (LFP-configurable) | 1 | $2 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=TP5000+LiFePO4+charging+module) |
+| 5V / 2W Monocrystalline Solar Panel (~110 x 80 mm) | 1 | $5 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=5V+2W+mini+solar+panel+monocrystalline) |
+| 915 MHz SMA Antenna (~5 dBi rubber duck) | 1 | $5 | 2026-05-22, *not re-checked* | [store.rakwireless.com](https://store.rakwireless.com/collections/antennas) |
+| IPEX (u.FL) to SMA Pigtail, ~10 cm | 1 | $3.95 | [Adafruit](https://www.adafruit.com/product/851), 2026-12-25, in stock | [amazon.com](https://www.amazon.com/s?k=IPEX+ufl+to+SMA+bulkhead+pigtail+RG178) |
+| IP65 ABS Weatherproof Junction Box (~100 x 68 x 50 mm) | 1 | $5 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=IP65+ABS+junction+box+100x68x50) |
+| M12 IP68 Cable Gland (for solar panel pass-through) | 1 | $1 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=M12+nylon+cable+gland+IP68) |
+| **Total per node** | | **$59.89** | 3 rows checked, 7 not | |
 
-Multiply by your node count. You need at least 3 nodes to prove multi-hop routing, so the proof batch is about $186 in core parts.
+Multiply by your node count. You need at least 3 nodes to prove multi-hop routing, so the proof batch is about $180 in core parts.
 
 ### Shared consumables
 
 One kit covers all nodes.
 
-| Part | Qty | Unit price | Buy |
-| --- | --- | --- | --- |
-| JST-PHR-2 connectors + 22 AWG silicone wire + M3 screws | 1 | $8 | [amazon.com](https://www.amazon.com/s?k=JST+PHR-2+crimp+connector+kit) |
-| Heat-shrink tubing assortment (2-8 mm) | 1 | $8 | [amazon.com](https://www.amazon.com/s?k=heat+shrink+tubing+assortment+polyolefin) |
-| 60/40 rosin-core solder, 0.8 mm | 1 | $8 | [amazon.com](https://www.amazon.com/s?k=60%2F40+rosin+core+solder+0.8mm) |
-| **Total consumables** | | **$24** | |
+| Part | Qty | Unit price | Price from | Buy |
+| --- | --- | --- | --- | --- |
+| JST-PHR-2 connectors + 22 AWG silicone wire + M3 screws | 1 | $8 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=JST+PHR-2+crimp+connector+kit) |
+| Heat-shrink tubing assortment (2-8 mm) | 1 | $8 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=heat+shrink+tubing+assortment+polyolefin) |
+| 60/40 rosin-core solder, 0.8 mm | 1 | $8 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=60%2F40+rosin+core+solder+0.8mm) |
+| **Total consumables** | | **$24** | none checked | |
 
 ### One-time tools
 
 Excluded from the build estimate.
 
-| Part | Qty | Unit price | Buy |
-| --- | --- | --- | --- |
-| Temperature-controlled soldering iron | 1 | $50 | [pine64.com](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) |
-| Digital multimeter | 1 | $25 | [amazon.com](https://www.amazon.com/s?k=digital+multimeter+auto+ranging) |
-| Wire strippers + flush cutters | 1 | $15 | [amazon.com](https://www.amazon.com/s?k=wire+strippers+22+AWG+flush+cutters) |
-| JST crimp tool (for PHR-2 terminals) | 1 | $20 | [amazon.com](https://www.amazon.com/s?k=IWS-3220M+crimp+tool) |
-| Heat gun (mini) or lighter | 1 | $15 | [amazon.com](https://www.amazon.com/s?k=mini+heat+gun+heat+shrink) |
-| Drill + bits (6 mm + 12 mm step or twist) | 1 | $30 | [amazon.com](https://www.amazon.com/s?k=step+drill+bit+set+metric) |
-| Phillips #1 screwdriver | 1 | $5 | [amazon.com](https://www.amazon.com/s?k=Phillips+%231+screwdriver) |
-| **Total tools, if you own none** | | **$160** | |
+| Part | Qty | Unit price | Price from | Buy |
+| --- | --- | --- | --- | --- |
+| Temperature-controlled soldering iron | 1 | $25.99 | [Pine64](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) community price ($35.99 retail), 2026-12-25, in stock | [pine64.com](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) |
+| Digital multimeter | 1 | $25 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=digital+multimeter+auto+ranging) |
+| Wire strippers + flush cutters | 1 | $15 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=wire+strippers+22+AWG+flush+cutters) |
+| JST crimp tool (for PHR-2 terminals) | 1 | $20 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=IWS-3220M+crimp+tool) |
+| Heat gun (mini) or lighter | 1 | $15 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=mini+heat+gun+heat+shrink) |
+| Drill + bits (6 mm + 12 mm step or twist) | 1 | $30 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=step+drill+bit+set+metric) |
+| Phillips #1 screwdriver | 1 | $5 | 2026-05-22, *not re-checked* | [amazon.com](https://www.amazon.com/s?k=Phillips+%231+screwdriver) |
+| **Total tools, if you own none** | | **$135.99** | 1 row checked, 6 not | |
 
 ### Part photos
 
