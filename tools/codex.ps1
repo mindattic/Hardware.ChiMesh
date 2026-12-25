@@ -84,7 +84,9 @@ function Test-FrontMatter([string]$path, [string]$expectLayer) {
     if ($null -eq $fm) { Add-Err "$rel : missing or malformed YAML front-matter"; return }
     if ($fm['codex'] -ne '1')          { Add-Err "$rel : front-matter 'codex' must be 1" }
     if (-not $fm['project'])           { Add-Err "$rel : front-matter missing 'project'" }
-    if ($fm['code'] -ne 'CM')          { Add-Err "$rel : front-matter 'code' must be CM (got '$($fm['code'])')" }
+    # USER_STORIES.md is generated from the ticket database, so it carries the ticket prefix.
+    $code = if ($expectLayer -eq 'stories') { 'HCM' } else { 'CM' }
+    if ($fm['code'] -ne $code)         { Add-Err "$rel : front-matter 'code' must be $code (got '$($fm['code'])')" }
     if ($ValidLayers -notcontains $fm['layer']) { Add-Err "$rel : front-matter 'layer' invalid ('$($fm['layer'])')" }
     elseif ($expectLayer -and $fm['layer'] -ne $expectLayer) { Add-Err "$rel : expected layer '$expectLayer', got '$($fm['layer'])'" }
     if ($fm['updated'] -notmatch '^\d{4}-\d{2}-\d{2}$') { Add-Err "$rel : front-matter 'updated' must be YYYY-MM-DD" }
@@ -389,7 +391,12 @@ function Get-DigestText {
     [void]$sb.AppendLine(($(if ($s9) { $s9 } else { '(missing §9)' })))
     [void]$sb.AppendLine('')
     [void]$sb.AppendLine('## Status index')
-    [void]$sb.AppendLine(('- Stories: ' + $done + ' done, ' + $partial + ' partial, ' + $planned + ' planned.'))
+    # The generated stories file has no CM-US entries; a zero count there would be false.
+    if (($done + $partial + $planned + $cut) -eq 0) {
+        [void]$sb.AppendLine('- Stories and their status: docs/USER_STORIES.md (generated from the ticket database).')
+    } else {
+        [void]$sb.AppendLine(('- Stories: ' + $done + ' done, ' + $partial + ' partial, ' + $planned + ' planned.'))
+    }
     [void]$sb.AppendLine('')
     if ($pending.Count -gt 0) {
         [void]$sb.AppendLine('## Pending decisions')
