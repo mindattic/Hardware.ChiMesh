@@ -216,13 +216,30 @@ Install the CLI. You should see meshtastic-python 2.5.x or newer.
 pip install --upgrade meshtastic
 ```
 
+Put the channel key in the MindAttic Vault once, before the first node. Every node must get the same key. This makes a random one and copies it to the clipboard without showing it:
+
+```powershell
+$b = New-Object byte[] 32
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+Set-Clipboard ([Convert]::ToBase64String($b)); Remove-Variable b
+```
+
+In the Vault app, open Credentials, then Tokens, choose Add token, name it `chimeshPsk`, paste the value and save. Then copy something else, and clear Windows clipboard history (Win+V) if you have it on. The full Vault name is `MindAttic:Vault:Tokens:chimeshPsk`, stored as `chimeshPsk` in `%APPDATA%\MindAttic\Tokens\tokens.json`.
+
 Provision the node with the bundled script, which walks one USB-connected node through the standard ChiMesh config and reads it back:
 
 ```powershell
 scripts\cli\provision-node.ps1 -NodeName chimesh-001
 ```
 
-Or set each field by hand:
+About the key:
+
+- With no usable key in the Vault, the script stops before it writes anything. `-Insecure` provisions a throwaway test node without one and says so; a freshly flashed node then stays on Meshtastic's public default key.
+- The `meshtastic` command only accepts a key as an argument, which other programs on the PC can read while it runs. The script writes the key through Meshtastic's Python API instead, then reads it back and compares, without printing it. Don't use `meshtastic --ch-set psk <key>`.
+- `meshtastic --info` and `meshtastic --qr` show the key (as `psk` and inside the channel URL). Don't paste their output anywhere. `healthcheck -Verbose` hides it.
+- The Vault file is plain text, so any program running under your Windows account can read it.
+
+Or set each field by hand (this leaves the channel on the public default key):
 
 ```bash
 meshtastic --set lora.region US
@@ -345,7 +362,7 @@ Launch the interactive menu from the repo root with `ChiMesh.Console.bat`, or di
 | Command | What it does |
 | --- | --- |
 | `help` | List the commands (also shown with no arguments, as a looping menu). |
-| `provision <node-name>` | Run `provision-node.ps1`: set region, role, channel 0 and owner on the USB-connected node and read back to confirm. Options: `-Region`, `-Role`, `-Channel`, `-Port`. |
+| `provision <node-name>` | Run `provision-node.ps1`: set region, role, channel 0 (name, and key from the Vault) and owner on the USB-connected node and read back to confirm. Options: `-Region`, `-Role`, `-Channel`, `-Port`, `-Insecure`. |
 | `healthcheck` | Run `healthcheck-mesh.ps1`, the six-check smoke test. Options: `-Port`, `-Verbose`. |
 | `list-parts` | List the parts catalog by category, with price and any chosen purchase URL. |
 | `find-deals` | Open search, official, Amazon and reputable-seller tabs per part (`core`, `consumable` or `--all`), then save the URL you paste back to the part's `chosen` field. |
@@ -383,6 +400,7 @@ ChiMesh/
     ChiMesh.Console.ps1        dispatch-table console
     ChiMesh.Console.bat        Windows launcher
     provision-node.ps1         set region, role, channel 0, owner on a USB node
+    channel_psk.py             its helper: Vault channel key to the node, and back to compare
     healthcheck-mesh.ps1       six-check smoke test
     pull-latest-finisher.ps1   finishes pull-latest after the console exits
   tools/
@@ -421,7 +439,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-readme.ps1
 
 - The physical proof of mesh (A reaches C via B) has not yet been demonstrated in this repo.
 - `provision-node.ps1` and `healthcheck-mesh.ps1` need real RAK4631 hardware and the `meshtastic` CLI, so they are not exercised in CI.
-- Channel 0 keeps the Meshtastic default PSK; a real PSK is deferred to deployment (see [RFC 0001](rfc/0001-secured-channel-psk.md)).
+- Setting the channel key from the Vault (see [RFC 0001](rfc/0001-secured-channel-psk.md)) has not yet been tried on a real node.
 - December power is marginal: harvest barely clears draw on the worst weeks.
 
 ## Scope

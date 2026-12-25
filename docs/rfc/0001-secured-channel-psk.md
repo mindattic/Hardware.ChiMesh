@@ -30,6 +30,14 @@ Adopt **Option 3** as the default, with Option 2 documented as the manual fallba
 first node, read it back, then pass the same value to the rest). Keep the default-PSK behavior only
 behind an explicit `-Insecure` / test flag so a forgotten PSK can't silently ship.
 
+### As built (HCM-T6)
+Option 3, but with no `-Psk` parameter: a key on a command line is visible to other programs on the PC.
+`provision-node.ps1` takes the key from the Vault token `MindAttic:Vault:Tokens:chimeshPsk`, and
+`scripts/cli/channel_psk.py` writes it through Meshtastic's Python API (the `meshtastic` command only
+accepts it as an argument), then reads it back after the reboot and compares. A missing or publicly known
+key stops the script before it touches the node; `-Insecure` is the only way on without one.
+Not yet run against a real node.
+
 ## What NOT to do
 - Do NOT hard-code or commit a PSK — [see HOUSE-LAW-3](../../../MindAttic.HouseRules.md#HOUSE-LAW-3).
 - Do NOT set different PSKs per node and expect a mesh — mismatched PSKs partition silently.

@@ -91,7 +91,7 @@ function ConvertTo-NamedArgs([string[]]$tokens) {
 
 function Cmd-Provision($a) {
     if (-not $a -or $a.Count -lt 1) {
-        throw "Usage: provision <node-name> [-Region US] [-Role ROUTER_CLIENT] [-Channel ChiMeshTest] [-Port COMx]"
+        throw "Usage: provision <node-name> [-Region US] [-Role ROUTER_CLIENT] [-Channel ChiMeshTest] [-Port COMx] [-Insecure]"
     }
     $script = Join-Path $PSScriptRoot 'provision-node.ps1'
     # Pass first positional as -NodeName; splat the rest as named params.
@@ -282,7 +282,7 @@ function Cmd-PullLatest($a) {
 # --- Dispatch table ------------------------------------------------------
 $commands = [ordered]@{
     'help'        = @{ Help = 'List available commands.';                                                           Action = { Show-Help } }
-    'provision'   = @{ Help = 'Provision a USB-connected RAK4631 node. Usage: provision <node-name> [-Region US] [-Role ROUTER_CLIENT] [-Channel ChiMeshTest] [-Port COMx]'; Action = { param($a) Cmd-Provision $a } }
+    'provision'   = @{ Help = 'Provision a USB-connected RAK4631 node; the channel key comes from the Vault. Usage: provision <node-name> [-Region US] [-Role ROUTER_CLIENT] [-Channel ChiMeshTest] [-Port COMx] [-Insecure]'; Action = { param($a) Cmd-Provision $a } }
     'healthcheck' = @{ Help = 'Run end-to-end healthcheck against the USB-connected node.';                        Action = { param($a) Cmd-Healthcheck $a } }
     'list-parts'  = @{ Help = 'List parts catalog + which have a chosen URL.';                                     Action = { Cmd-ListParts } }
     'find-deals'  = @{ Help = 'Open Official/Amazon/Reputable tabs per part; save your picks. [core|consumable|--all]'; Action = { param($a) Cmd-FindDeals $a } }

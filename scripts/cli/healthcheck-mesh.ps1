@@ -19,7 +19,7 @@
 
 .PARAMETER Verbose
     PowerShell common parameter -- pass -Verbose to dump the full `--info`
-    output alongside the checks.
+    output, with its keys hidden, alongside the checks.
 
 .EXAMPLE
     .\healthcheck-mesh.ps1
@@ -66,9 +66,13 @@ Write-Ok 'node returned --info'
 
 $infoText = $info -join "`n"
 if ($VerbosePreference -ne 'SilentlyContinue') {
-    Write-Verbose '--- raw --info output ---'
-    $info | ForEach-Object { Write-Verbose $_ }
-    Write-Verbose '--- end raw output ---'
+    # --info prints the channel key (as "psk" and inside the channel URL) and
+    # the node's private key; this output gets pasted into docs, so hide them.
+    Write-Verbose '--- --info output (keys hidden) ---'
+    $shown = $infoText -replace '("(?:psk|privateKey)"\s*:\s*")[^"]*', '$1(hidden)'
+    $shown = $shown -replace '(https?://(?:www\.)?meshtastic\.org/e/)\S*', '$1(hidden)'
+    $shown -split "`n" | ForEach-Object { Write-Verbose $_ }
+    Write-Verbose '--- end output ---'
 }
 
 # 3. Region set?
